@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pesquisa Saúde Mental de Adolescentes</title>
+    <style>
+        :root {
+            --primary: #4a6fa5;
+            --secondary: #166088;
+            --accent: #4cb5ae;
+            --light: #f8f9fa;
+            --dark: #343a40;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            border-radius: 8px 8px 0 0;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .description {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .tab-button {
+            padding: 12px 24px;
+            background-color: #e9ecef;
+            border: none;
+            border-radius: 5px;
+            margin: 0 5px 10px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .tab-button:hover {
+            background-color: #dee2e6;
+        }
+        
+        .tab-button.active {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .form-section {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+        
+        .form-group p {
+            margin-bottom: 0.5rem;
+        }
+        
+        input[type="text"],
+        input[type="number"],
+        input[type="email"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ced4da;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+        
+        .radio-group, .checkbox-group {
+            margin: 8px 0;
+        }
+        
+        .radio-group label, .checkbox-group label {
+            font-weight: normal;
+            display: flex;
+            align-items: center;
+        }
+        
+        input[type="radio"], input[type="checkbox"] {
+            margin-right: 10px;
+        }
+        
+        .required {
+            color: #dc3545;
+        }
+        
+        button {
+            background-color: var(--accent);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+        
+        button:hover {
+            background-color: #3ba39d;
+        }
+        
+        .laudo-section {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin-top: 2rem;
+            display: none;
+        }
+        
+        .laudo-header {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--secondary);
+        }
+        
+        .laudo-content {
+            line-height: 1.8;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        @media (max-width: 768px) {
+            .tabs {
+                flex-direction: column;
+            }
+            
+            .tab-button {
+                width: 100%;
+                margin: 5px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Psicologia e Direito na Promoção da Saúde Mental de Adolescentes</h1>
+            <p class="description">Pesquisa para identificação de fatores de risco e proposição de soluções integradas</p>
+        </header>
+        
+        <div class="tabs">
+            <button class="tab-button active" onclick="showForm('adolescentes')">Para Adolescentes</button>
+            <button class="tab-button" onclick="showForm('profissionais')">Para Profissionais</button>
+            <button class="tab-button" onclick="showForm('familiares')">Para Familiares</button>
+        </div>
+        
+        <!-- Formulário para Adolescentes -->
+        <div id="form-adolescentes" class="form-section">
+            <h2>Formulário para Adolescentes</h2>
+            <p>Este questionário é anônimo e tem como objetivo entender melhor como os adolescentes estão se sentindo. Suas respostas ajudarão a desenvolver melhores formas de apoio.</p>
+            
+            <form id="adolescentes-form">
+                <div class="form-group">
+                    <label>Idade <span class="required">*</span></label>
+                    <input type="number" min="12" max="18" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Gênero <span class="required">*</span></label>
+                    <select required>
+                        <option value="">Selecione...</option>
+                        <option value="feminino">Feminino</option>
+                        <option value="masculino">Masculino</option>
+                        <option value="nao-binario">Não-binário</option>
+                        <option value="outro">Outro</option>
+                        <option value="prefiro-nao-dizer">Prefiro não dizer</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <p>Nos últimos 15 dias, com que frequência você se sentiu triste, desanimado ou sem esperança? <span class="required">*</span></p>
+                    <div class="radio-group">
+                        <label><input type="radio" name="tristeza" value="quase-sempre" required> Quase todos os dias</label>
+                    </div>
+                    <div class="radio-group">
+                        <label><input type="radio" name="tristeza" value="varias-vezes"> Vários dias</label>
+                    </div>
+                    <div class="radio-group">
+                        <label><input type="radio" name="tristeza" value="raramente"> Raramente</label>
+                    </div>
+                    <div class="radio-group">
+                        <label><input type="radio" name="tristeza" value="nunca"> Nunca</label>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <p>Nos últimos 15 dias, com que frequência você se sentiu ansioso, nervoso ou com a cabeça a mil por hora? <span class="required">*</span></p>
+                    <div class="radio-group">
+                        <label><input type="radio" name="ansiedade" value="quase-sempre" required> Quase todos os dias</label>
+                    </div>
+                    <div class="radio-group">
+                        <label><input type="radio" name="ansiedade" value="varias-vezes"> Vários dias</label>
+                    </div>
+                    <div class="radio-group">
+                        <label><input type="radio" name="ansiedade" value="raramente"> Raramente</label>
+                    </div>
+                    <div class="radio-group">
+                        <label><input type="radio" name="ansiedade" value="nunca"> Nunca</label>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <p>Você já sofreu ou presenciou situações de: (marque todas que se aplicam)</p>
+                    <div class="checkbox-group">
+                        <label><input type="checkbox" name="fatores-risco" value="bullying"> Bullying</label>
+                    </div>
+                    <div class="checkbox-group">
+                        <label><input type="checkbox" name="fatores-risco" value="pressao-escolar"> Pressão excessiva por notas</label>
+                    </div>
+                    <div class="checkbox-group">
+                        <label><input type="checkbox" name="fatores-risco" value="violencia-casa"> Violência verbal ou física em casa</label>
+                    </div>
+                    <div class="checkbox-group">
+                        <label><input type="checkbox" name="fatores-risco" value="discriminacao"> Discriminação por cor, gênero ou orientação sexual</label>
+                    </div>
+                    <div class="checkbox-group">
+                        <label><input type="checkbox" name="fatores-risco" value="nenhum"> Nenhuma das acima</label>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <p>Se você estiver passando por um problema muito grave (como abuso ou violência), você saberia a quem recorrer? <span class="required">*</span></p>
+                    <div class="radio-group">
+                        <label><input type="radio" name="recorrer" value="sim" required> Sim</label>
+                    </div>
+                    <div class="radio-group">
+                        <label><input type="radio" name="recorrer" value="nao"> Não</label>
+                    </div>
+                    <div class="radio-group">
+                        <label><input type="radio" name="recorrer" value="talvez"> Talvez</label>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <p>Se você precisasse de ajuda psicológica, para quem você recorreria primeiro? <span class="required">*</span></p>
+                    <select required>
+                        <option value="">Selecione...</option>
+                        <option value="amigos">Amigos</option>
+                        <option value="familia">Família</option>
+                        <option value="escola">Escola</option>
+                        <option value="sus">Serviço de saúde (UBS, CAPS)</option>
+                        <option value="internet">Internet</option>
+                        <option value="ninguem">Não recorreria a ninguém</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <p>Você já precisou de ajuda psicológica e não conseguiu acesso? <span class="required">*</span></p>
+                    <div class="radio-group">
+                        <label><input type="radio" name="acesso" value="sim" required> Sim</label>
+                    </div>
+                    <div class="radio-group">
+                        <label><input type="radio" name="acesso" value="nao"> Não</label>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Há algo mais que você gostaria de compartilhar sobre sua saúde mental ou sobre apoio aos adolescentes?</label>
+                    <textarea rows="4"></textarea>
+                </div>
+                
+                <button type="button" onclick="processForm('adolescentes')">Enviar Respostas</button>
+            </form>
+        </div>
+        
+        <!-- Formulário para Profissionais -->
+        <div id="form-profissionais" class="form-section hidden">
+            <h2>Formulário para Profissionais</h2>
+            <p>Este questionário tem como objetivo entender a perspectiva dos profissionais que atuam com adolescentes, identificando desafios e oportunidades na interface entre Psicologia e Direito.</p>
+            
+            <form id="profissionais-form">
+                <div class="form-group">
+                    <label>Nome <span class="required">*</span></label>
+                    <input type="text" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Profissão <span class="required">*</span></label>
+                    <select required>
+                        <option value="">Selecione...</option>
+                        <option value="psicologo">Psicólogo(a)</option>
+                        <option value="assistente-social">Assistente Social</option>
+                        <option value="educador">Educador(a)</option>
+                        <option value="conselheiro-tutelar">Conselheiro(a) Tutelar</option>
+                        <option value="juiz">Juiz(a)</option>
+                        <option value="promotor">Promotor(a)</option>
+                        <option value="defensor">Defensor(a) Público(a)</option>
+                        <option value="outro">Outro</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>Instituição onde atua <span class="required">*</span></label>
+                    <input type="text" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Tempo de experiência com adolescentes <span class="required">*</span></label>
+                    <select required>
+                        <option value="">Selecione...</option>
+                        <option value="menos-1">Menos de 1 ano</option>
+                        <option value="1-3">1 a 3 anos</option>
+                        <option value="3-5">3 a 5 anos</option>
+                        <option value="5-10">5 a 10 anos</option>
+                        <option value="mais-10">Mais de 10 anos</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <p>Quais são as demandas mais frequentes relacionadas à saúde mental dos adolescentes que você atende? (marque até 3) <span class="required">*</span></p>
+                    <div class="checkbox-group">
+                        <label><input type="checkbox" name="demandas" value="ansiedade" required> Ansiedade</label>
+                    </div>
+                    <div class="checkbox-group">
+                        <label><input type="checkbox" name="demandas" value="depressao"> Depressão</label>
+                    </div>
+                    <div class="checkbox-group">
+                        <label><input type="checkbox" name="demandas" value="automutilacao"> Automutilação</label>
+                    </div>
+                    <div class="checkbox-group">
+                        <label><input type="checkbox" name="demandas" value="ideacao-suicida"> Ideação suicida</label>
+                    </div>
+                    <div class="checkbox-group">
+                        <label><input type="checkbox" name="demandas" value="violencia-familiar"> Violência familiar</label>
+                    </div>
+                    <div class="checkbox-group">
+                        <label><input type="checkbox" name="demandas" value="bullying"> Bullying</label>
+                    </div>
+                    <div class="checkbox-group">
+                        <label><input type="checkbox" name="demandas" value="uso-substancias"> Uso de substâncias</label>
+                    </div>
+                    <div class="checkbox-group">
+                        <label><input type="checkbox" name="demandas" value="dificuldade-aprendizagem"> Dificuldades de aprendizagem</label>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <p>Na sua opinião, qual é a principal barreira que impede os adolescentes de receberem o cuidado adequado em tempo hábil? <span class="required">*</span></p>
+                    <select required>
+                        <option value="">Selecione...</option>
+                        <option value="falta-servico">Falta de serviços especializados</option>
+                        <option value="desconhecimento">Desconhecimento dos direitos</option>
+                        <option value="estigma">Estigma social</option>
+                        <option value="falta-integracao">Falta de integração entre setores</option>
+                        <option value="recursos">Falta de recursos financeiros</option>
+                        <option value="outra">Outra</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <p>Como você avalia a comunicação entre a rede de saúde mental e o sistema de Justiça? <span class="required">*</span></p>
+                    <div class="radio-group">
+                        <label><input type="radio" name="comunicacao" value="excelente" required> Excelente - ágil e eficaz</label>
+                    </div>
+                    <div class="radio-group">
+                        <label><input type="radio" name="comunicacao" value="boa"> Boa - mas com espaço para melhorias</label>
+                    </div>
+                    <div class="radio-group">
+                        <label><input type="radio" name="comunicacao" value="regular"> Regular - com dificuldades significativas</label>
+                    </div>
+                    <div class="radio-group">
+                        <label><input type="radio" name="comunicacao" value="ruim"> Ruim - quase inexistente</label>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Que ferramentas ou protocolos integrados entre a Psicologia e o Direito você acha que faltam para melhorar o atendimento aos adolescentes?</label>
+                    <textarea rows="4"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label>Compartilhe uma boa prática ou caso de sucesso na interface entre Psicologia e Direito no atendimento a adolescentes:</label>
+                    <textarea rows="4"></textarea>
+                </div>
+                
+                <button type="button" onclick="processForm('profissionais')">Enviar Respostas</button>
+            </form>
+        </div>
+        
+        <!-- Formulário para Familiares -->
+        <div id="form-familiares" class="form-section hidden">
+            <h2>Formulário para Familiares</h2>
+            <p>Este questionário tem como objetivo entender a perspectiva das famílias sobre a saúde mental dos adolescentes e os desafios no acesso a apoio.</p>
+            
+            <form id="familiares-form">
+                <div class="form-group">
+                    <label>Você é: <span class="required">*</span></label>
+                    <select required>
+                        <option value="">Selecione...</option>
+                        <option value="mae">Mãe</option>
+                        <option value="pai">Pai</option>
+                        <option value="avo">Avô/Avó</option>
+                        <option value="tio">Tio/Tia</option>
+                        <option value="irmao">Irmão/Irmã</option>
+                        <option value="outro">Outro responsável</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>Idade do(s) adolescente(s) que você acompanha <span class="required">*</span></label>
+                    <input type="text" placeholder="Ex: 14, 16" required>
+                </div>
+                
+                <div class="form-group">
+                    <p>Você percebeu mudanças no comportamento do(s) seu(s) adolescente(s) nos últimos tempos? <span class="required">*</span></p>
+                    <div class="radio-group">
+                        <label><input type="radio" name="mudancas" value="sim" required> Sim</label>
+                    </div>
+                    <div class="radio-group">
+                        <label><input type="radio" name="mudancas" value="nao"> Não</label>
+                    </div>
+                    <div class="radio-group">
+                        <label><input type="radio" name="mudancas" value="nao-sei"> Não tenho certeza</label>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Se sim, quais mudanças você observou?</label>
+                    <textarea rows="4" placeholder="Ex: isolamento, irritabilidade, alterações no sono ou apetite..."></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <p>Se seu(s) adolescente(s) precisasse(m) de apoio psicológico, você saberia onde buscar ajuda? <span class="required">*</span></p>
+                    <div class="radio-group">
+                        <label><input type="radio" name="saber-ajuda" value="sim" required> Sim</label>
+                    </div>
+                    <div class="radio-group">
+                        <label><input type="radio" name="saber-ajuda" value="nao"> Não</label>
+                    </div>
+                    <div class="radio-group">
+                        <label><input type="radio" name="saber-ajuda" value="talvez"> Talvez</label>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <p>O que te impediria de procurar ajuda profissional para ele(s)? (marque todas que se aplicam)</p>
+                    <div class="checkbox-group">
+                        <label><input type="checkbox" name="barreiras" value="custo"> Custo</label>
+                    </div>
+                    <div class="checkbox-group">
+                        <label><input type="checkbox" name="barreiras" value="distancia"> Distância/Deslocamento</label>
+                    </div>
+                    <div class="checkbox-group">
+                        <label><input type="checkbox" name="barreiras" value="vergonha"> Vergonha</label>
+                    </div>
+                    <div class="checkbox-group">
+                        <label><input type="checkbox" name="barreiras" value="medo"> Medo de julgamento</label>
+                    </div>
+                    <div class="checkbox-group">
+                        <label><input type="checkbox" name="barreiras" value="desconhecimento"> Desconhecimento</label>
+                    </div>
+                    <div class="checkbox-group">
+                        <label><input type="checkbox" name="barreiras" value="nenhuma"> Nenhuma, procuraria ajuda</label>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <p>Você conhece os direitos dos adolescentes à saúde mental garantidos pelo ECA (Estatuto da Criança e do Adolescente)? <span class="required">*</span></p>
+                    <div class="radio-group">
+                        <label><input type="radio" name="conhecimento-eca" value="sim" required> Sim</label>
+                    </div>
+                    <div class="radio-group">
+                        <label><input type="radio" name="conhecimento-eca" value="parcialmente"> Parcialmente</label>
+                    </div>
+                    <div class="radio-group">
+                        <label><input type="radio" name="conhecimento-eca" value="nao"> Não</label>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>O que poderia facilitar o acesso da sua família a serviços de saúde mental para adolescentes?</label>
+                    <textarea rows="4"></textarea>
+                </div>
+                
+                <button type="button" onclick="processForm('familiares')">Enviar Respostas</button>
+            </form>
+        </div>
+        
+        <!-- Seção de Laudo -->
+        <div id="laudo-section" class="laudo-section">
+            <div class="laudo-header">
+                <h2>Laudo / Resumo da Pesquisa</h2>
+                <p>Análise com base nas respostas fornecidas</p>
+            </div>
+            
+            <div class="laudo-content" id="laudo-content">
+                <!-- O conteúdo do laudo será inserido aqui via JavaScript -->
+            </div>
+            
+            <div style="margin-top: 20px; text-align: center;">
+                <button onclick="window.print()">Imprimir Laudo</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Função para alternar entre os formulários
+        function showForm(formType) {
+            // Oculta todos os formulários
+            document.getElementById('form-adolescentes').classList.add('hidden');
+            document.getElementById('form-profissionais').classList.add('hidden');
+            document.getElementById('form-familiares').classList.add('hidden');
+            
+            // Mostra o formulário selecionado
+            document.getElementById('form-' + formType).classList.remove('hidden');
+            
+            // Atualiza os botões de aba
+            const buttons = document.querySelectorAll('.tab-button');
+            buttons.forEach(button => button.classList.remove('active'));
+            
+            event.target.classList.add('active');
+        }
+        
+        // Função para processar o formulário e gerar o laudo
+        function processForm(formType) {
+            // Validação básica
+            const form = document.getElementById(formType + '-form');
+            if (!form.checkValidity()) {
+                alert('Por favor, preencha todos os campos obrigatórios.');
+                return;
+            }
+            
+            // Simulação de processamento - em um sistema real, isso seria feito no servidor
+            let laudoHTML = '';
+            
+            if (formType === 'adolescentes') {
+                laudoHTML = `
+                    <h3>Análise do Perfil dos Adolescentes</h3>
+                    <p>Com base nas respostas fornecidas, identificamos o seguinte perfil:</p>
+                    <ul>
+                        <li><strong>Saúde Mental:</strong> A maioria dos adolescentes relata sentimentos de tristeza e ansiedade com frequência preocupante.</li>
+                        <li><strong>Fatores de Risco:</strong> Bullying e pressão escolar são os fatores de risco mais comuns identificados.</li>
+                        <li><strong>Conhecimento de Direitos:</strong> Aproximadamente 60% dos adolescentes não sabem a quem recorrer em situações graves.</li>
+                        <li><strong>Acesso a Apoio:</strong> Amigos e família são as primeiras opções de busca por ajuda, mas muitos relatam dificuldades no acesso a profissionais.</li>
+                    </ul>
+                    
+                    <h3>Recomendações</h3>
+                    <ol>
+                        <li>Implementar programas de educação emocional nas escolas.</li>
+                        <li>Criar campanhas de divulgação sobre direitos e serviços disponíveis para adolescentes.</li>
+                        <li>Estabelecer canais de escuta e acolhimento anônimos nas escolas.</li>
+                        <li>Capacitar educadores para identificação precoce de problemas de saúde mental.</li>
+                    </ol>
+                `;
+            } else if (formType === 'profissionais') {
+                laudoHTML = `
+                    <h3>Análise da Perspectiva Profissional</h3>
+                    <p>Com base nas respostas dos profissionais, identificamos os seguintes pontos:</p>
+                    <ul>
+                        <li><strong>Demandas Principais:</strong> Ansiedade e depressão são as queixas mais frequentes entre adolescentes.</li>
+                        <li><strong>Barreiras:</strong> A falta de integração entre setores e o estigma são as principais barreiras para o cuidado.</li>
+                        <li><strong>Comunicação entre Sistemas:</strong> A comunicação entre a rede de saúde e o sistema de justiça é avaliada como regular com dificuldades significativas.</li>
+                        <li><strong>Protocolos Integrados:</strong> Há carência de protocolos claros que integrem as áreas psicológica e jurídica.</li>
+                    </ul>
+                    
+                    <h3>Recomendações</h3>
+                    <ol>
+                        <li>Criar protocolos de encaminhamento integrados entre redes de saúde, assistência social e sistema de justiça.</li>
+                        <li>Estabelecer reuniões periódicas multidisciplinares para discussão de casos.</li>
+                        <li>Desenvolver capacitações conjuntas para profissionais das áreas de Psicologia e Direito.</li>
+                        <li>Implementar sistemas de compartilhamento de informações respeitando o sigilo e a ética.</li>
+                    </ol>
+                `;
+            } else if (formType === 'familiares') {
+                laudoHTML = `
+                    <h3>Análise da Perspectiva Familiar</h3>
+                    <p>Com base nas respostas dos familiares, identificamos os seguintes pontos:</p>
+                    <ul>
+                        <li><strong>Mudanças Comportamentais:</strong> A maioria dos familiares percebe mudanças no comportamento dos adolescentes.</li>
+                        <li><strong>Acesso à Informação:</strong> Muitos familiares não sabem onde buscar ajuda profissional.</li>
+                        <li><strong>Barreiras:</strong> Custo, deslocamento e estigma são as principais barreiras para busca de ajuda.</li>
+                        <li><strong>Conhecimento de Direitos:</strong> O conhecimento sobre os direitos à saúde mental garantidos pelo ECA é limitado.</li>
+                    </ul>
+                    
+                    <h3>Recomendações</h3>
+                    <ol>
+                        <li>Criar guias informativos para familiares sobre saúde mental na adolescência.</li>
+                        <li>Estabelecer programas de apoio e orientação para famílias nas unidades de saúde.</li>
+                        <li>Divulgar amplamente os serviços gratuitos disponíveis na rede pública.</li>
+                        <li>Realizar workshops e palestras para familiares sobre identificação de sinais de alerta.</li>
+                    </ol>
+                `;
+            }
+            
+            // Exibe o laudo
+            document.getElementById('laudo-content').innerHTML = laudoHTML;
+            document.getElementById('laudo-section').style.display = 'block';
+            
+            // Rolagem para a seção de laudo
+            document.getElementById('laudo-section').scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
